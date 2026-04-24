@@ -1,0 +1,1971 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clase 08 — Los Animales (Premium • EF • AEE)</title>
+
+  <!-- =========================================================
+       ✅ INÍCIO — ESTILOS (CSS)
+       - Padrão premium (Aulas 1–7): container + chips + feedback + jogos
+       - Layout acessível (AEE): botões grandes, contraste, áreas amplas
+       ========================================================= -->
+  <style>
+    :root{
+      /* Tema Animais (base do usuário) */
+      --animal-brown:#8d6e63;
+      --nature-green:#66bb6a;
+      --sky:#4fc3f7;
+      --bg:#f1f8e9;
+
+      /* Padrão premium */
+      --primary:#FF5733;
+      --secondary:#3357FF;
+      --success:#28B463;
+      --highlight:#FFC300;
+
+      --paper:#ffffff;
+      --txt:#333;
+      --soft:#f1f5f9;
+
+      --shadow: 0 10px 25px rgba(0,0,0,.10);
+      --radius: 20px;
+    }
+
+    *{ box-sizing:border-box; }
+
+    body{
+      font-family:"Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(180deg, var(--bg), #f4f7f6);
+      margin:0;
+      padding:20px;
+      color:var(--txt);
+      transition:.35s ease;
+    }
+
+    /* =========================================================
+       ✅ CONTAINER
+       ========================================================= */
+    .container{
+      max-width: 1040px;
+      margin: 0 auto;
+      background: var(--paper);
+      padding: 28px;
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    h1{
+      text-align:center;
+      color: var(--animal-brown);
+      margin: 0 0 10px 0;
+    }
+
+    .subtitle{
+      text-align:center;
+      margin:0 0 18px 0;
+      color:#555;
+      font-weight:900;
+    }
+
+    /* =========================================================
+       ✅ BARRA DE PROGRESSO
+       ========================================================= */
+    .progressWrap{
+      background:#e9eef6;
+      border-radius: 999px;
+      overflow:hidden;
+      margin: 14px 0 22px 0;
+      border: 2px solid #d7e2f1;
+    }
+    .progressBar{
+      width:0%;
+      padding: 10px 14px;
+      background: linear-gradient(90deg, var(--animal-brown), var(--secondary));
+      color:#fff;
+      font-weight:1000;
+      text-align:center;
+      transition: .25s ease;
+      white-space:nowrap;
+    }
+
+    /* =========================================================
+       ✅ INTRO (caixa lúdica)
+       ========================================================= */
+    .caixa-ludica{
+      background-color:#e8f5e9;
+      border: 4px solid var(--nature-green);
+      padding: 18px;
+      border-radius: 18px;
+      margin-bottom: 18px;
+    }
+    .introTitle{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:10px;
+    }
+    .introTitle span{ font-size:44px; }
+    .introTitle h2{
+      margin:0;
+      color:#388e3c;
+      font-size:1.25rem;
+    }
+
+    .miniNote{
+      font-size:.95rem;
+      background:#fff7ed;
+      border:2px solid #fed7aa;
+      padding: 10px;
+      border-radius: 14px;
+      margin-top: 10px;
+      line-height:1.35;
+    }
+
+    /* =========================================================
+       ✅ REGISTRO
+       ========================================================= */
+    .registro{
+      background:#eee;
+      padding:18px;
+      border-radius: 14px;
+      margin: 12px 0 22px 0;
+      border-left: 6px solid var(--secondary);
+    }
+    .registro h3{ margin:0 0 10px 0; }
+
+    input, select{
+      width:100%;
+      padding: 10px;
+      margin: 10px 0;
+      border:1px solid #ccc;
+      border-radius: 10px;
+      font-size: 16px;
+      background:#fff;
+    }
+
+    /* =========================================================
+       ✅ SEÇÕES
+       ========================================================= */
+    .section{
+      margin: 16px 0 24px 0;
+      padding: 18px;
+      border: 2px dashed #ddd;
+      border-radius: 16px;
+      background:#fff;
+    }
+
+    .section h2{
+      margin:0 0 10px 0;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .chip{
+      display:inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight:1000;
+      color:#fff;
+      font-size: .95rem;
+    }
+
+    .row{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      align-items:flex-start;
+    }
+
+    /* =========================================================
+       ✅ BOTÕES
+       ========================================================= */
+    .btn{
+      border:none;
+      cursor:pointer;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-size: 16px;
+      font-weight:900;
+      transition: .15s ease;
+    }
+    .btn:hover{ transform: translateY(-1px); }
+    .btn:active{ transform: translateY(0px); }
+
+    .btn-audio{ background: var(--secondary); color:#fff; }
+    .btn-check{ background: var(--success); color:#fff; }
+    .btn-reset{ background:#111827; color:#fff; }
+    .btn-brown{ background: var(--animal-brown); color:#fff; }
+    .btn-green{ background: var(--nature-green); color:#fff; }
+    .btn-sky{ background: var(--sky); color:#0b2a3a; font-weight:1000; }
+    .btn-gold{ background: var(--highlight); color:#111; border: 2px solid #f59e0b; }
+
+    /* =========================================================
+       ✅ FEEDBACK
+       ========================================================= */
+    .feedback{
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      display:none;
+      font-weight:900;
+    }
+    .ok{ background:#dcfce7; border:2px solid #22c55e; color:#14532d; }
+    .bad{ background:#fee2e2; border:2px solid #ef4444; color:#7f1d1d; }
+
+    /* =========================================================
+       ✅ ATIVIDADE 1 — GRID ANIMAIS (ouvir)
+       ========================================================= */
+    .grid-animais{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+      user-select:none;
+    }
+    .card-animal{
+      background:#fff;
+      border: 3px solid #eee;
+      border-radius: 16px;
+      padding: 14px;
+      text-align:center;
+      cursor:pointer;
+      transition:.15s ease;
+    }
+    .card-animal:hover{ border-color: var(--animal-brown); transform: scale(1.03); }
+    .emoji{ font-size: 52px; display:block; }
+    .card-animal.done{
+      outline: 4px solid rgba(34,197,94,.45);
+      border-color: rgba(34,197,94,.6);
+      background:#f0fdf4;
+    }
+
+    /* =========================================================
+       ✅ SOMBRAS — UMA POR VEZ (digitar em espanhol)
+       - Mostra 1 sombra por vez
+       - Aluno digita o nome do animal em espanhol
+       - Acertou: avança para a próxima
+       - Errou: reinicia do começo
+       ========================================================= */
+    .area-sombras{
+      background:linear-gradient(180deg,#faf5ff,#ffffff);
+      border: 3px dashed #c4b5fd;
+      padding: 18px;
+      border-radius: 18px;
+      text-align:center;
+      user-select:none;
+    }
+
+    .shadowStage{
+      max-width: 520px;
+      margin: 0 auto;
+      background:#fff;
+      border: 3px solid #ede9fe;
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 10px 20px rgba(139,92,246,.10);
+    }
+
+    .shadowCounter{
+      display:inline-block;
+      padding: 7px 14px;
+      border-radius:999px;
+      background:#ede9fe;
+      color:#4c1d95;
+      font-weight:1000;
+      margin-bottom:10px;
+    }
+
+    .sombra{
+      font-size: 96px;
+      filter: brightness(0);
+      margin: 8px auto 12px auto;
+      display:block;
+      transition:.15s ease;
+      line-height:1;
+    }
+
+    .shadowHint{
+      font-weight:900;
+      color:#5b21b6;
+      margin: 6px 0 10px 0;
+    }
+
+    .shadowInput{
+      text-align:center;
+      font-size:20px;
+      font-weight:900;
+      border:3px solid #ddd6fe;
+      background:#fff;
+    }
+
+    .shadowInput:focus{
+      outline:none;
+      border-color:#8b5cf6;
+      box-shadow:0 0 0 4px rgba(139,92,246,.16);
+    }
+
+    .shadowMini{
+      margin-top: 8px;
+      font-size:.92rem;
+      font-weight:800;
+      color:#6b7280;
+    }
+
+        /* =========================================================
+       ✅ SOPA DE LETRAS (8x8, clique-letra + conferir)
+       ========================================================= */
+    .sopaWrap{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      align-items:flex-start;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 38px);
+      gap:6px;
+      justify-content:center;
+      background:#fff;
+      padding: 12px;
+      border-radius: 16px;
+      border:2px solid #e5e7eb;
+    }
+    .cell{
+      width:38px;
+      height:38px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: var(--sky);
+      font-weight:1000;
+      border-radius: 10px;
+      cursor:pointer;
+      user-select:none;
+      transition:.12s ease;
+      border:2px solid rgba(0,0,0,.08);
+      color:#fff;
+    }
+    .cell.on{
+      background: var(--success);
+      color:#fff;
+      transform: translateY(-1px);
+    }
+    .targets{
+      flex:1;
+      min-width: 280px;
+      background: var(--soft);
+      border: 3px dashed #cbd5e1;
+      border-radius: 16px;
+      padding: 12px;
+    }
+    .targets h3{ margin:0 0 10px 0; }
+    .foundList{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    .tag{
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-weight:1000;
+      background:#fff;
+      border:2px solid #dbeafe;
+    }
+    .tag.ok{
+      background:#dcfce7;
+      border-color:#22c55e;
+      color:#14532d;
+    }
+    .currentPick{
+      margin-top:10px;
+      background:#fff;
+      border:2px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 10px;
+      font-weight:1000;
+      min-height: 44px;
+    }
+
+    /* =========================================================
+       ✅ LIGAR (palavra -> emoji)
+       ========================================================= */
+    .matchWrap{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+    }
+    .matchCol{
+      flex:1;
+      min-width: 280px;
+      border:2px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 12px;
+      background:#fff;
+    }
+    .matchItem{
+      padding: 12px;
+      border-radius: 14px;
+      border:2px solid #e5e7eb;
+      margin: 8px 0;
+      cursor:pointer;
+      font-weight:1000;
+      user-select:none;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+    }
+    .matchItem:hover{ background:#f8fafc; }
+    .matchItem.selected{
+      border-color: var(--secondary);
+      background:#e8eefc;
+    }
+    .matchItem.done{
+      border-color: var(--success);
+      background:#dcfce7;
+      color:#14532d;
+    }
+    .bigEmoji{ font-size: 30px; }
+
+    /* =========================================================
+       ✅ DITADO (escutar e escrever)
+       ========================================================= */
+    .dictWrap{
+      background:#eef2ff;
+      border:2px solid #c7d2fe;
+      border-radius: 16px;
+      padding: 12px;
+    }
+    .dictCard{
+      background:#fff;
+      border:2px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+    .pill{
+      display:inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background:#f1f5f9;
+      border:2px solid #e5e7eb;
+      font-weight:1000;
+      margin: 4px 6px 0 0;
+    }
+
+    /* =========================================================
+       ✅ DESEMBARALHAR
+       ========================================================= */
+    .scrambleWrap{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      align-items:flex-start;
+    }
+    .scrambleCard{
+      flex:1;
+      min-width: 260px;
+      background:#fff;
+      border:2px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 12px;
+    }
+    .jumble{
+      font-size: 24px;
+      font-weight:1000;
+      letter-spacing: 2px;
+      padding: 10px;
+      border-radius: 14px;
+      background:#fff7ed;
+      border:2px solid #fed7aa;
+      display:inline-block;
+      margin-top: 6px;
+    }
+
+    /* =========================================================
+       ✅ COMPLETAR FRASES
+       ========================================================= */
+    .fillLine{
+      background:#fff;
+      border:2px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    /* =========================================================
+       ✅ TYPER (bem fácil) — 1 palavra por vez
+       ========================================================= */
+    .typerWrap{
+      background:#0b1220;
+      color:#e5e7eb;
+      border-radius: 16px;
+      border:2px solid rgba(255,255,255,.12);
+      padding: 14px;
+    }
+    .typerTop{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .typerBadge{
+      background: rgba(34,197,94,.18);
+      border:1px solid rgba(34,197,94,.35);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-weight:1000;
+    }
+    .typerWord{
+      font-size: 28px;
+      font-weight:1000;
+      letter-spacing: 1px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 10px;
+      text-align:center;
+    }
+    .typerInput{
+      width:100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 2px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.08);
+      color:#fff;
+      font-size: 18px;
+      margin-top: 10px;
+      outline:none;
+    }
+    .typerInput:focus{ border-color: rgba(79,195,247,.8); }
+    .typerMini{
+      margin-top:10px;
+      opacity:.9;
+      font-weight:900;
+    }
+
+
+
+    /* =========================================================
+       ✅ ATIVIDADE 8 — EMOJI CAINDO (responsivo)
+       - Um emoji por vez
+       - 10 animais em ordem aleatória
+       - Acertou: avança
+       - Errou ou deixou cair: reinicia
+       ========================================================= */
+    .fallGameWrap{
+      background:#0b1220;
+      color:#e5e7eb;
+      border-radius:18px;
+      border:2px solid rgba(255,255,255,.12);
+      padding:14px;
+      width:100%;
+    }
+
+    .fallGameTop{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:10px;
+    }
+
+    .fallBadge{
+      background:rgba(79,195,247,.14);
+      border:1px solid rgba(79,195,247,.40);
+      color:#e0f2fe;
+      padding:7px 12px;
+      border-radius:999px;
+      font-weight:1000;
+    }
+
+    .fallCanvasBox{
+      width:100%;
+      background:linear-gradient(180deg,#1e3a5f,#0b1220 72%);
+      border:3px solid rgba(255,255,255,.16);
+      border-radius:18px;
+      overflow:hidden;
+      min-height:360px;
+      height:min(62vh,560px);
+      position:relative;
+      touch-action:manipulation;
+    }
+
+    #fallCanvas{
+      width:100%;
+      height:100%;
+      display:block;
+    }
+
+    .fallInput{
+      width:100%;
+      padding:14px;
+      border-radius:14px;
+      border:2px solid rgba(255,255,255,.20);
+      background:rgba(255,255,255,.08);
+      color:#fff;
+      font-size:19px;
+      font-weight:900;
+      margin-top:12px;
+      outline:none;
+      text-align:center;
+    }
+
+    .fallInput:focus{
+      border-color:rgba(79,195,247,.85);
+      box-shadow:0 0 0 4px rgba(79,195,247,.16);
+    }
+
+    @media (max-width: 600px){
+      .fallCanvasBox{
+        min-height:420px;
+        height:64vh;
+      }
+      .fallInput{
+        font-size:18px;
+        padding:15px;
+      }
+      .fallGameWrap .btn{
+        width:100%;
+      }
+    }
+
+    /* =========================================================
+       ✅ BOTÃO FINAL + CERTIFICADO
+       ========================================================= */
+    .btn-finalizar{
+      background: var(--animal-brown);
+      color:#fff;
+      width:100%;
+      padding: 18px;
+      border:none;
+      border-radius: 14px;
+      font-size: 20px;
+      font-weight: 1000;
+      cursor:pointer;
+      margin-top: 8px;
+    }
+    .btn-finalizar:disabled{
+      opacity:.45;
+      cursor:not-allowed;
+    }
+
+    #certificado{
+      display:none;
+      text-align:center;
+      border: 10px double var(--animal-brown);
+      padding: 28px;
+      margin-top: 20px;
+      background:#efebe9;
+      border-radius: 16px;
+    }
+
+    @media print{
+      body{ background:#fff; padding:0; }
+      .container{ box-shadow:none; border-radius:0; }
+      .progressWrap, #btnFinalizar, .btn, .registro, .miniNote { display:none !important; }
+    }
+  </style>
+  <!-- =========================================================
+       ✅ FIM — ESTILOS (CSS)
+       ========================================================= -->
+</head>
+
+<body>
+  <!-- =========================================================
+       ✅ INÍCIO — HTML / ESTRUTURA DA AULA 8
+       ========================================================= -->
+  <div class="container" id="mainCard">
+
+    <!-- =========================================================
+         ✅ TÍTULO + SUBTÍTULO
+         ========================================================= -->
+    <h1>🐾 Clase 08: Mis Amigos Animales</h1>
+    <p class="subtitle">Aula lúdica premium • Ensino Fundamental • AEE friendly ✅</p>
+
+    <!-- =========================================================
+         ✅ PROGRESSO
+         ========================================================= -->
+    <div class="progressWrap" aria-label="Progresso da aula">
+      <div id="progressBar" class="progressBar">Progresso: 0%</div>
+    </div>
+
+    <!-- =========================================================
+         ✅ INTRO
+         ========================================================= -->
+    <div class="caixa-ludica">
+      <div class="introTitle">
+        <span>🐾</span>
+        <h2>Nossos amigos bichos!</h2>
+      </div>
+
+      <p style="font-size:1.06rem; line-height:1.55; margin:0;">
+        <b>Eles não falam, mas a gente entende!</b> Hoje você vai aprender nomes de animais em espanhol e fazer jogos fáceis. <br><br>
+        ⭐ <b>Dica de Ouro:</b> Cachorro em espanhol é <b>Perro</b>. O <b>RR</b> é forte: <i>Pe-rrrr-o</i> 👅💨
+      </p>
+
+      <div class="miniNote">
+        🎯 Meta: reconhecer <b>perro, gato, caballo, pájaro, vaca, oveja, cerdo, conejo, pato e pez</b> + escrever palavras + completar frases.
+      </div>
+    </div>
+
+    <!-- =========================================================
+         ✅ REGISTRO
+         ========================================================= -->
+    <div class="registro">
+      <h3>📝 Registro de Estudiante</h3>
+      <input type="text" id="nome" placeholder="Seu Nome Completo" />
+      <input type="text" id="escola" placeholder="Nome da Escola" />
+      <input type="text" id="turma" placeholder="Sua Turma (Ex: 6º A)" />
+      <div class="miniNote">🔐 O certificado só libera quando completar todas as atividades.</div>
+    </div>
+
+    <!-- =========================================================
+         ✅ ATIVIDADE 1 — OUVIR (clicar nos animais)
+         ========================================================= -->
+    <div class="section" id="sec1">
+      <h2>
+        1. <span class="chip" style="background:var(--secondary);">ESCUCHAR</span> 👂
+      </h2>
+
+      <p>Clique nos animais para ouvir o nome em espanhol.</p>
+
+      <div class="grid-animais">
+        <div class="card-animal" onclick="hearAnimal('perro','El perro', this)">
+          <span class="emoji">🐕</span><b>Perro</b>
+        </div>
+        <div class="card-animal" onclick="hearAnimal('gato','El gato', this)">
+          <span class="emoji">🐈</span><b>Gato</b>
+        </div>
+        <div class="card-animal" onclick="hearAnimal('caballo','El caballo', this)">
+          <span class="emoji">🐎</span><b>Caballo</b>
+        </div>
+        <div class="card-animal" onclick="hearAnimal('pajaro','El pájaro', this)">
+          <span class="emoji">🐦</span><b>Pájaro</b>
+        </div>
+        <div class="card-animal" onclick="hearAnimal('vaca','La vaca', this)">
+          <span class="emoji">🐄</span><b>Vaca</b>
+        </div>
+        <div class="card-animal" onclick="hearAnimal('oveja','La oveja', this)">
+          <span class="emoji">🐑</span><b>Oveja</b>
+        </div>
+        <div class="card-animal" onclick="hearAnimal('cerdo','El cerdo', this)">
+          <span class="emoji">🐖</span><b>Cerdo</b>
+        </div>
+        <div class="card-animal" onclick="hearAnimal('conejo','El conejo', this)">
+          <span class="emoji">🐇</span><b>Conejo</b>
+        </div>
+        <div class="card-animal" onclick="hearAnimal('pato','El pato', this)">
+          <span class="emoji">🦆</span><b>Pato</b>
+        </div>
+        <div class="card-animal" onclick="hearAnimal('pez','El pez', this)">
+          <span class="emoji">🐟</span><b>Pez</b>
+        </div>
+      </div>
+
+      <div id="fb-hear-ok" class="feedback ok">✅ Você ouviu os 10 animais! Muito bem.</div>
+    </div>
+
+    <!-- =========================================================
+         ✅ ATIVIDADE 2 — SOMBRAS (uma por vez + digitação)
+         ========================================================= -->
+    <div class="section" id="sec2">
+      <h2>
+        2. <span class="chip" style="background:#8b5cf6;">SOMBRAS</span> 🕵️
+      </h2>
+
+      <p>Veja uma sombra por vez. Digite o nome do animal em espanhol e confira. Se errar, o jogo volta para o começo.</p>
+
+      <div class="area-sombras">
+        <div class="shadowStage">
+          <div class="shadowCounter" id="shadowCounter">Sombra 1 de 10</div>
+
+          <span class="sombra" id="shadowEmoji">🐎</span>
+
+          <div class="shadowHint">Digite o nome em espanhol:</div>
+
+          <input
+            id="shadowInput"
+            class="shadowInput"
+            type="text"
+            placeholder="Digite aqui o nome do animal"
+            autocomplete="off"
+          />
+
+          <div class="row" style="justify-content:center; margin-top:10px;">
+            <button class="btn btn-check" onclick="checkShadowAnswer()">✅ Conferir</button>
+            <button class="btn btn-reset" onclick="resetShadowGame(true)">♻️ Reiniciar</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="fb-shadow-ok" class="feedback ok">✅ Você acertou todas as sombras! Excelente.</div>
+      <div id="fb-shadow-bad" class="feedback bad">❌ Errou. O jogo voltou para a primeira sombra. Tente de novo!</div>
+    </div>
+
+    <!-- =========================================================
+         ✅ ATIVIDADE 3 — LIGAR (OBRIGATÓRIA)
+         ========================================================= -->
+    <div class="section" id="sec3">
+      <h2>
+        3. <span class="chip" style="background:var(--highlight); color:#111;">LIGAR</span> 🔗
+      </h2>
+
+      <p>1) Clique na palavra. 2) Clique no emoji correto. (Complete tudo!)</p>
+
+      <div class="matchWrap">
+        <div class="matchCol">
+          <b>📝 Palavras</b>
+          <div class="matchItem" data-type="word" data-key="perro" onclick="selectMatch(this)">PERRO <span>—</span></div>
+          <div class="matchItem" data-type="word" data-key="gato" onclick="selectMatch(this)">GATO <span>—</span></div>
+          <div class="matchItem" data-type="word" data-key="caballo" onclick="selectMatch(this)">CABALLO <span>—</span></div>
+          <div class="matchItem" data-type="word" data-key="pajaro" onclick="selectMatch(this)">PÁJARO <span>—</span></div>
+        </div>
+
+        <div class="matchCol">
+          <b>🖼️ Emojis</b>
+          <div class="matchItem" data-type="pic" data-key="pajaro" onclick="selectMatch(this)"><span class="bigEmoji">🐦</span> Pájaro</div>
+          <div class="matchItem" data-type="pic" data-key="gato" onclick="selectMatch(this)"><span class="bigEmoji">🐈</span> Gato</div>
+          <div class="matchItem" data-type="pic" data-key="perro" onclick="selectMatch(this)"><span class="bigEmoji">🐕</span> Perro</div>
+          <div class="matchItem" data-type="pic" data-key="caballo" onclick="selectMatch(this)"><span class="bigEmoji">🐎</span> Caballo</div>
+        </div>
+      </div>
+
+      <div id="fb-link-ok" class="feedback ok">✅ Você ligou tudo corretamente!</div>
+      <div id="fb-link-bad" class="feedback bad">❌ Não combinou. Tente novamente.</div>
+    </div>
+
+    <!-- =========================================================
+         ✅ ATIVIDADE 4 — SOPA DE LETRAS (OBRIGATÓRIA)
+         - 10 animais em espanhol escondidos na horizontal, vertical e diagonal
+         - As pistas aparecem em português
+         ========================================================= -->
+    <div class="section" id="sec4">
+      <h2>
+        4. <span class="chip" style="background:var(--sky); color:#0b2a3a;">SOPA</span> 🔎
+      </h2>
+
+      <p>Leia a pista em português, encontre o nome do animal em espanhol na sopa e clique nas letras. Depois clique em <b>Conferir</b>.</p>
+
+      <div class="sopaWrap">
+        <div class="grid" id="sopaGrid" aria-label="Sopa de letras 12 por 12"></div>
+
+        <div class="targets">
+          <h3>🎯 Encontre:</h3>
+          <div class="foundList" id="foundList"></div>
+
+          <div class="currentPick" id="currentPick">Sua palavra: (vazia)</div>
+
+          <div class="row" style="margin-top:10px;">
+            <button class="btn btn-check" onclick="checkSopa()">✅ Conferir</button>
+            <button class="btn btn-reset" onclick="resetSopa()">♻️ Limpar seleção</button>
+          </div>
+
+          <div id="fb-sopa-ok" class="feedback ok">✅ Boa! Você achou palavras na sopa!</div>
+          <div id="fb-sopa-bad" class="feedback bad">⚠️ Essa palavra não está na lista. Tente outra.</div>
+
+          <div class="miniNote">
+            ✅ As pistas estão em português. O aluno deve encontrar as palavras em espanhol na horizontal, vertical ou diagonal.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         ✅ ATIVIDADE 5 — ESCUTAR E ESCREVER (OBRIGATÓRIA)
+         - Toca uma palavra por vez, em ordem aleatória
+         - Acertou: avança para a próxima
+         - Errou: reinicia a sequência
+         ========================================================= -->
+    <div class="section" id="sec5">
+      <h2>
+        5. <span class="chip" style="background:var(--secondary);">DICTADO</span> ✍️
+      </h2>
+
+      <p>Ouça uma palavra por vez e escreva o nome do animal em espanhol. Se errar, o ditado volta para o começo.</p>
+
+      <div class="dictWrap">
+        <div class="row">
+          <button class="btn btn-audio" onclick="playDictation()">🔊 Tocar palavra</button>
+          <button class="btn btn-reset" onclick="resetDictation(true)">♻️ Reiniciar ditado</button>
+        </div>
+
+        <div class="dictCard">
+          <div class="typerBadge" style="display:inline-block; color:#111; background:#eef2ff; border-color:#c7d2fe;">
+            Palavra <span id="dictStep">1</span> de <span id="dictTotal">10</span>
+          </div>
+
+          <label style="display:block; margin-top:10px;"><b>Escreva aqui:</b></label>
+          <input id="dictInput" type="text" placeholder="Digite a palavra que você ouviu..." autocomplete="off" />
+
+          <div class="row">
+            <button class="btn btn-check" onclick="checkDictation()">✅ Conferir</button>
+          </div>
+
+          <div id="fb-dict-ok" class="feedback ok">✅ Certo! Próxima palavra.</div>
+          <div id="fb-dict-bad" class="feedback bad">❌ Errou. O ditado voltou para a primeira palavra. Tente de novo!</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         ✅ ATIVIDADE 6 — DESEMBARALHAR (OBRIGATÓRIA)
+         - Mostra uma palavra embaralhada por vez
+         - 10 palavras em ordem aleatória
+         - Acertou: avança para a próxima
+         - Errou: reinicia a sequência
+         ========================================================= -->
+    <div class="section" id="sec6">
+      <h2>
+        6. <span class="chip" style="background:var(--primary);">DESENREDAR</span> 🔤
+      </h2>
+
+      <p>Veja uma palavra embaralhada por vez e escreva o nome correto do animal em espanhol. Se errar, o jogo volta para o começo.</p>
+
+      <div class="scrambleWrap">
+        <div class="scrambleCard">
+          <div class="typerBadge" style="display:inline-block; color:#111; background:#fff7ed; border-color:#fed7aa;">
+            Palavra <span id="scrambleStep">1</span> de <span id="scrambleTotal">10</span>
+          </div>
+
+          <div style="margin-top:10px;"><b>Letras embaralhadas:</b></div>
+          <div class="jumble" id="jumbleText">—</div>
+
+          <label style="display:block; margin-top:10px;"><b>Sua resposta:</b></label>
+          <input id="scrambleInput" type="text" placeholder="Digite a palavra correta..." autocomplete="off" />
+
+          <div class="row">
+            <button class="btn btn-check" onclick="checkScramble()">✅ Conferir</button>
+            <button class="btn btn-reset" onclick="resetScrambleGame(true)">♻️ Reiniciar</button>
+          </div>
+
+          <div id="fb-scr-ok" class="feedback ok">✅ Certo! Próxima palavra.</div>
+          <div id="fb-scr-bad" class="feedback bad">❌ Errou. O jogo voltou para a primeira palavra. Tente de novo!</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         ✅ ATIVIDADE 7 — COMPLETAR FRASES (OBRIGATÓRIA)
+         ========================================================= -->
+    <div class="section" id="sec7">
+      <h2>
+        7. <span class="chip" style="background:#111827;">COMPLETAR</span> 🧩
+      </h2>
+
+      <p>Complete as frases escolhendo a palavra certa:</p>
+
+      <div class="fillLine">
+        <p style="margin:0; font-size:1.05rem; line-height:1.6;">
+          1) Yo tengo un
+          <select id="f1">
+            <option value="">(escolha)</option>
+            <option value="perro">perro</option>
+            <option value="gato">gato</option>
+          </select>.
+        </p>
+
+        <p style="margin:10px 0 0 0; font-size:1.05rem; line-height:1.6;">
+          2) El
+          <select id="f2">
+            <option value="">(escolha)</option>
+            <option value="caballo">caballo</option>
+            <option value="pajaro">pajaro</option>
+          </select>
+          corre (corre).
+        </p>
+
+        <p style="margin:10px 0 0 0; font-size:1.05rem; line-height:1.6;">
+          3) El
+          <select id="f3">
+            <option value="">(escolha)</option>
+            <option value="pajaro">pajaro</option>
+            <option value="caballo">caballo</option>
+          </select>
+          vuela (voa).
+        </p>
+
+        <div class="row" style="margin-top:12px;">
+          <button class="btn btn-check" onclick="checkFill()">✅ Conferir</button>
+          <button class="btn btn-audio" onclick="speakFillExamples()">🔊 Ouvir frases (exemplo)</button>
+        </div>
+
+        <div id="fb-fill-ok" class="feedback ok">✅ Perfeito! Você completou as frases.</div>
+        <div id="fb-fill-bad" class="feedback bad">⚠️ Falta completar tudo ou tem algo errado.</div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         ✅ ATIVIDADE 8 — EMOJI CAINDO (RESPONSIVO)
+         - Cai um emoji por vez
+         - O aluno digita o nome do animal em espanhol
+         - Acertou: próxima palavra
+         - Errou ou deixou cair: reinicia
+         ========================================================= -->
+    <div class="section" id="sec8">
+      <h2>
+        8. <span class="chip" style="background:var(--animal-brown);">EMOJI CAINDO</span> 🐾
+      </h2>
+
+      <p>Digite o nome do animal em espanhol antes que o emoji caia. Se errar ou deixar cair, o jogo volta para o começo.</p>
+
+      <div class="fallGameWrap">
+        <div class="fallGameTop">
+          <div class="fallBadge">Animal <span id="fallStep">1</span> de <span id="fallTotal">10</span></div>
+          <div class="fallBadge">Acertos: <span id="fallHits">0</span></div>
+        </div>
+
+        <div class="fallCanvasBox">
+          <canvas id="fallCanvas" aria-label="Jogo do emoji caindo"></canvas>
+        </div>
+
+        <input id="fallInput" class="fallInput" type="text" placeholder="Digite o nome em espanhol" autocomplete="off" />
+
+        <div class="row" style="margin-top:10px;">
+          <button class="btn btn-green" id="btnStartFall" onclick="startFallGame()">▶️ Iniciar</button>
+          <button class="btn btn-check" onclick="checkFallAnswer()">✅ Conferir</button>
+          <button class="btn btn-reset" onclick="resetFallGame(true)">♻️ Reiniciar</button>
+        </div>
+
+        <div id="fb-fall-ok" class="feedback ok">✅ Certo! Próximo emoji.</div>
+        <div id="fb-fall-bad" class="feedback bad">❌ Errou ou deixou cair. O jogo voltou para o começo!</div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         ✅ ATIVIDADE 9 — FRASE DE CARINHO (modelo original)
+         ========================================================= -->
+    <div class="section" id="sec9">
+      <h2>
+        9. <span class="chip" style="background:#f06292;">CARINHO</span> ❤️
+      </h2>
+
+      <p>Clique e repita em voz alta:</p>
+      <button class="btn btn-gold" onclick="speakES('Yo cuido a los animales')">✨ "Yo cuido a los animales"</button>
+
+      <div id="fb-care-ok" class="feedback ok">✅ Você praticou uma frase importante!</div>
+    </div>
+
+    <!-- =========================================================
+         ✅ BOTÃO FINAL (libera só com 100%)
+         ========================================================= -->
+    <button id="btnFinalizar" class="btn-finalizar" onclick="gerarCertificado()" disabled>
+      🔒 Complete as atividades para liberar o certificado
+    </button>
+
+    <!-- =========================================================
+         ✅ CERTIFICADO
+         ========================================================= -->
+    <div id="certificado">
+      <h1 style="color:#5d4037; margin-top:0;">🐾 PROTECTOR DE LOS ANIMALES</h1>
+      <p>Certificamos que</p>
+      <h2 id="cert-nome" style="text-decoration: underline;"></h2>
+      <p>concluiu com sucesso a <b>Clase 08</b> — Los Animales na escola</p>
+      <h3 id="cert-escola"></h3>
+      <p>Turma: <span id="cert-turma"></span></p>
+      <hr>
+      <p><strong>✅ Agora você reconhece animais, escreve palavras e completa frases em espanhol!</strong></p>
+      <p>📅 <span id="data"></span></p>
+
+      <div style="font-size:56px;">🐕🐈🐎🐦✨</div>
+
+      <div class="row" style="justify-content:center; margin-top:14px;">
+        <button class="btn btn-green" onclick="window.print()">🖨️ Imprimir / Salvar em PDF</button>
+      </div>
+    </div>
+
+  </div>
+  <!-- =========================================================
+       ✅ FIM — HTML / ESTRUTURA DA AULA 8
+       ========================================================= -->
+
+  <!-- =========================================================
+       ✅ INÍCIO — JAVASCRIPT (LÓGICA)
+       - Narração
+       - Progresso
+       - Ouvir animais
+       - Sombras
+       - Ligar
+       - Sopa
+       - Ditado
+       - Desembaralhar
+       - Completar frases
+       - Typer (fácil)
+       - Certificado
+       ========================================================= -->
+  <script>
+    /* =========================================================
+       ✅ 0) ESTADO / PROGRESSO
+       ========================================================= */
+    const done = {
+      ouvir:false,
+      sombras:false,
+      ligar:false,
+      sopa:false,
+      ditado:false,
+      scramble:false,
+      fill:false,
+      typer:false,
+      carinho:false
+    };
+    const TOTAL = Object.keys(done).length;
+
+    function complete(key){
+      if(!done[key]){
+        done[key] = true;
+        updateProgress();
+      }
+    }
+
+    function updateProgress(){
+      const doneCount = Object.values(done).filter(Boolean).length;
+      const pct = Math.round((doneCount / TOTAL) * 100);
+
+      const bar = document.getElementById("progressBar");
+      bar.style.width = pct + "%";
+      bar.textContent = "Progresso: " + pct + "%";
+
+      const btn = document.getElementById("btnFinalizar");
+      if(pct === 100){
+        btn.disabled = false;
+        btn.textContent = "🎓 FINALIZAR (LIBERAR CERTIFICADO)";
+      }
+    }
+
+    /* =========================================================
+       ✅ 1) NARRAÇÃO EM ESPANHOL
+       ========================================================= */
+    function speakES(texto){
+      const msg = new SpeechSynthesisUtterance();
+      msg.text = texto;
+      msg.lang = "es-ES";
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(msg);
+    }
+
+    function norm(s){
+      return (s || "").toLowerCase().trim()
+        .replaceAll("á","a").replaceAll("é","e").replaceAll("í","i")
+        .replaceAll("ó","o").replaceAll("ú","u").replaceAll("ñ","n");
+    }
+
+    function pick(arr){
+      return arr[Math.floor(Math.random()*arr.length)];
+    }
+
+    /* =========================================================
+       ✅ 2) ATIVIDADE 1 — OUVIR ANIMAIS
+       - Completa ao ouvir os 10 animais diferentes
+       ========================================================= */
+    const heardSet = new Set();
+
+    function hearAnimal(key, phrase, el){
+      speakES(phrase);
+      heardSet.add(key);
+      el.classList.add("done");
+
+      if(heardSet.size >= 10){
+        document.getElementById("fb-hear-ok").style.display = "block";
+        complete("ouvir");
+      }
+    }
+
+    /* =========================================================
+       ✅ 3) ATIVIDADE 2 — SOMBRAS
+       - Uma sombra por vez
+       - O aluno digita o nome em espanhol
+       - Acertou: próxima sombra
+       - Errou: volta para o começo
+       ========================================================= */
+    const shadowItems = [
+      { emoji:"🐎", answer:"caballo", phrase:"El caballo" },
+      { emoji:"🐦", answer:"pajaro",  phrase:"El pájaro" },
+      { emoji:"🐕", answer:"perro",   phrase:"El perro" },
+      { emoji:"🐈", answer:"gato",    phrase:"El gato" },
+      { emoji:"🐄", answer:"vaca",    phrase:"La vaca" },
+      { emoji:"🐑", answer:"oveja",   phrase:"La oveja" },
+      { emoji:"🐖", answer:"cerdo",   phrase:"El cerdo" },
+      { emoji:"🐇", answer:"conejo",  phrase:"El conejo" },
+      { emoji:"🦆", answer:"pato",    phrase:"El pato" },
+      { emoji:"🐟", answer:"pez",     phrase:"El pez" }
+    ];
+
+    let shadowIndex = 0;
+
+    function renderShadow(){
+      const item = shadowItems[shadowIndex];
+
+      document.getElementById("shadowEmoji").textContent = item.emoji;
+      document.getElementById("shadowCounter").textContent =
+        "Sombra " + (shadowIndex + 1) + " de " + shadowItems.length;
+
+      document.getElementById("shadowInput").value = "";
+      document.getElementById("shadowInput").focus();
+
+      document.getElementById("fb-shadow-ok").style.display = "none";
+      document.getElementById("fb-shadow-bad").style.display = "none";
+    }
+
+    function resetShadowGame(speak){
+      shadowIndex = 0;
+      renderShadow();
+
+      if(speak){
+        speakES("Inténtalo otra vez");
+      }
+    }
+
+    function speakCurrentShadow(){
+      speakES(shadowItems[shadowIndex].phrase);
+    }
+
+    function checkShadowAnswer(){
+      const input = document.getElementById("shadowInput");
+      const respostaAluno = norm(input.value);
+      const respostaCerta = norm(shadowItems[shadowIndex].answer);
+
+      document.getElementById("fb-shadow-ok").style.display = "none";
+      document.getElementById("fb-shadow-bad").style.display = "none";
+
+      if(respostaAluno === respostaCerta){
+        speakES("Correcto");
+
+        shadowIndex += 1;
+
+        if(shadowIndex >= shadowItems.length){
+          document.getElementById("fb-shadow-ok").style.display = "block";
+          complete("sombras");
+          shadowIndex = 0;
+          renderShadow();
+          document.getElementById("fb-shadow-ok").style.display = "block";
+        }else{
+          renderShadow();
+        }
+      }else{
+        document.getElementById("fb-shadow-bad").style.display = "block";
+        resetShadowGame(false);
+        document.getElementById("fb-shadow-bad").style.display = "block";
+        speakES("Empieza otra vez");
+      }
+    }
+
+    document.addEventListener("keydown", (e)=>{
+      const active = document.activeElement;
+      if(active && active.id === "shadowInput" && e.key === "Enter"){
+        e.preventDefault();
+        checkShadowAnswer();
+      }
+    });
+
+    renderShadow();
+
+    /* =========================================================
+       ✅ 4) LIGAR (match)
+       - Palavra -> emoji
+       - Completa quando acertar 4/4
+       ========================================================= */
+    let selectedWord = null;
+    let selectedPic = null;
+    let linkHits = 0;
+
+    function clearSelections(){
+      document.querySelectorAll(".matchItem").forEach(i=> i.classList.remove("selected"));
+      selectedWord = null;
+      selectedPic = null;
+    }
+
+    function selectMatch(el){
+      const type = el.dataset.type;
+      if(el.classList.contains("done")) return;
+
+      document.querySelectorAll(`.matchItem[data-type="${type}"]`).forEach(x=> x.classList.remove("selected"));
+      el.classList.add("selected");
+
+      if(type === "word") selectedWord = el;
+      if(type === "pic")  selectedPic = el;
+
+      if(selectedWord && selectedPic){
+        const keyW = selectedWord.dataset.key;
+        const keyP = selectedPic.dataset.key;
+
+        document.getElementById("fb-link-ok").style.display = "none";
+        document.getElementById("fb-link-bad").style.display = "none";
+
+        if(keyW === keyP){
+          selectedWord.classList.add("done");
+          selectedPic.classList.add("done");
+          linkHits += 1;
+
+          speakES(keyW);
+
+          if(linkHits >= 4){
+            document.getElementById("fb-link-ok").style.display = "block";
+            complete("ligar");
+          }
+        }else{
+          document.getElementById("fb-link-bad").style.display = "block";
+        }
+
+        clearSelections();
+      }
+    }
+
+    /* =========================================================
+       ✅ 5) SOPA DE LETRAS
+       - 10 animais em espanhol
+       - Pistas em português
+       - Palavras escondidas na horizontal, vertical e diagonal
+       ========================================================= */
+    const sopaTargets = [
+      { word:"PERRO",   clue:"Cachorro" },
+      { word:"GATO",    clue:"Gato" },
+      { word:"CABALLO", clue:"Cavalo" },
+      { word:"PAJARO",  clue:"Pássaro" },
+      { word:"VACA",    clue:"Vaca" },
+      { word:"OVEJA",   clue:"Ovelha" },
+      { word:"CERDO",   clue:"Porco" },
+      { word:"CONEJO",  clue:"Coelho" },
+      { word:"PATO",    clue:"Pato" },
+      { word:"PEZ",     clue:"Peixe" }
+    ];
+
+    const sopaWords = sopaTargets.map(item => item.word);
+    const sopaFound = new Set();
+
+    /*
+      Grade 12x12 pronta:
+      - PERRO: horizontal
+      - GATO: vertical
+      - CABALLO: horizontal
+      - PAJARO: diagonal
+      - VACA: horizontal
+      - OVEJA: vertical
+      - CERDO: diagonal
+      - CONEJO: horizontal
+      - PATO: diagonal
+      - PEZ: vertical
+    */
+    const sopaMatrix = [
+      ["P","E","R","R","O","L","M","N","B","C","D","F"],
+      ["A","G","H","I","J","O","P","Q","R","S","T","U"],
+      ["B","A","C","A","B","A","L","L","O","V","W","X"],
+      ["C","T","P","Y","Z","V","A","C","A","B","C","D"],
+      ["D","O","E","A","F","G","H","I","J","K","L","M"],
+      ["E","N","O","J","A","P","A","T","O","N","O","P"],
+      ["F","Q","V","R","A","R","S","T","U","P","V","W"],
+      ["C","O","N","E","J","O","Y","A","Z","E","A","B"],
+      ["G","C","E","R","D","O","C","D","T","Z","E","F"],
+      ["H","I","J","K","L","M","N","O","P","Q","Z","R"],
+      ["P","A","J","A","R","O","Y","Z","A","B","C","D"],
+      ["O","V","E","J","A","J","K","L","M","N","O","P"]
+    ];
+
+    let currentWord = "";
+    let currentCells = [];
+
+    function renderTargets(){
+      const list = document.getElementById("foundList");
+      list.innerHTML = "";
+
+      sopaTargets.forEach(item=>{
+        const span = document.createElement("span");
+        span.className = "tag" + (sopaFound.has(item.word) ? " ok" : "");
+        span.textContent = item.clue;
+        span.title = "Encontre em espanhol";
+        list.appendChild(span);
+      });
+    }
+
+    function updateCurrentPick(){
+      const box = document.getElementById("currentPick");
+      box.textContent = currentWord ? ("Sua palavra: " + currentWord) : "Sua palavra: (vazia)";
+    }
+
+    function rebuildWordFromCells(){
+      currentWord = currentCells.map(x=>x.ch).join("");
+      updateCurrentPick();
+    }
+
+    function renderSopa(){
+      const grid = document.getElementById("sopaGrid");
+      grid.innerHTML = "";
+
+      sopaMatrix.forEach((row, r)=>{
+        row.forEach((ch, c)=>{
+          const div = document.createElement("div");
+          div.className = "cell";
+          div.textContent = ch;
+
+          div.addEventListener("click", ()=>{
+            if(div.classList.contains("on")){
+              div.classList.remove("on");
+              currentCells = currentCells.filter(x => !(x.r===r && x.c===c));
+              rebuildWordFromCells();
+            }else{
+              div.classList.add("on");
+              currentCells.push({r,c,ch});
+              currentWord += ch;
+              updateCurrentPick();
+            }
+          });
+
+          grid.appendChild(div);
+        });
+      });
+
+      renderTargets();
+      updateCurrentPick();
+    }
+
+    function resetSopa(){
+      document.getElementById("fb-sopa-ok").style.display = "none";
+      document.getElementById("fb-sopa-bad").style.display = "none";
+      currentWord = "";
+      currentCells = [];
+      document.querySelectorAll(".cell").forEach(c=> c.classList.remove("on"));
+      updateCurrentPick();
+    }
+
+    function checkSopa(){
+      const ok = document.getElementById("fb-sopa-ok");
+      const bad = document.getElementById("fb-sopa-bad");
+      ok.style.display = "none";
+      bad.style.display = "none";
+
+      const w = (currentWord || "").toUpperCase().trim();
+
+      if(sopaWords.includes(w) && !sopaFound.has(w)){
+        sopaFound.add(w);
+        ok.style.display = "block";
+        speakES(w.toLowerCase());
+        renderTargets();
+        resetSopa();
+      }else{
+        bad.style.display = "block";
+      }
+
+      if(sopaFound.size >= sopaTargets.length){
+        complete("sopa");
+      }
+    }
+
+    renderSopa();
+
+    /* =========================================================
+       ✅ 6) DITADO (escutar e escrever)
+       - 10 palavras em ordem aleatória, uma por vez
+       - Acertou: avança para a próxima palavra
+       - Errou: reinicia toda a sequência
+       ========================================================= */
+    const dictWords = ["perro","gato","caballo","pajaro","vaca","oveja","cerdo","conejo","pato","pez"];
+    let dictSequence = [];
+    let dictIndex = 0;
+    let dictAnswer = "perro";
+
+    function shuffleArray(arr){
+      const copy = [...arr];
+      for(let i = copy.length - 1; i > 0; i--){
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function renderDictation(){
+      dictAnswer = dictSequence[dictIndex];
+      document.getElementById("dictInput").value = "";
+      document.getElementById("dictInput").focus();
+      document.getElementById("dictStep").textContent = String(dictIndex + 1);
+      document.getElementById("dictTotal").textContent = String(dictWords.length);
+      document.getElementById("fb-dict-ok").style.display = "none";
+      document.getElementById("fb-dict-bad").style.display = "none";
+    }
+
+    function resetDictation(speak){
+      dictSequence = shuffleArray(dictWords);
+      dictIndex = 0;
+      renderDictation();
+
+      if(speak){
+        speakES("Empieza otra vez");
+      }
+    }
+
+    function playDictation(){
+      speakES(dictAnswer);
+    }
+
+    function checkDictation(){
+      const v = norm(document.getElementById("dictInput").value);
+      const ok = document.getElementById("fb-dict-ok");
+      const bad = document.getElementById("fb-dict-bad");
+      ok.style.display = "none";
+      bad.style.display = "none";
+
+      if(v === norm(dictAnswer)){
+        dictIndex += 1;
+
+        if(dictIndex >= dictSequence.length){
+          complete("ditado");
+          ok.textContent = "✅ Excelente! Você acertou as 10 palavras do ditado.";
+          ok.style.display = "block";
+          speakES("Excelente");
+          resetDictation(false);
+          ok.style.display = "block";
+        }else{
+          ok.textContent = "✅ Certo! Próxima palavra.";
+          ok.style.display = "block";
+          speakES("Correcto");
+          renderDictation();
+          ok.style.display = "block";
+          setTimeout(()=> playDictation(), 450);
+        }
+      }else{
+        bad.style.display = "block";
+        resetDictation(false);
+        bad.style.display = "block";
+        speakES("Empieza otra vez");
+      }
+    }
+
+    document.addEventListener("keydown", (e)=>{
+      const active = document.activeElement;
+      if(active && active.id === "dictInput" && e.key === "Enter"){
+        e.preventDefault();
+        checkDictation();
+      }
+    });
+
+    resetDictation(false);
+
+    /* =========================================================
+       ✅ 7) DESEMBARALHAR
+       - 10 palavras em ordem aleatória, uma por vez
+       - Acertou: avança para a próxima palavra
+       - Errou: reinicia toda a sequência
+       ========================================================= */
+    const scrambleWords = ["perro","gato","caballo","pajaro","vaca","oveja","cerdo","conejo","pato","pez"];
+    let scrambleSequence = [];
+    let scrambleIndex = 0;
+    let scrambleAnswer = "gato";
+
+    function shuffleStr(str){
+      const a = str.split("");
+      for(let i=a.length-1;i>0;i--){
+        const j = Math.floor(Math.random()*(i+1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      const mixed = a.join("");
+      return mixed === str.toUpperCase() ? a.reverse().join("") : mixed;
+    }
+
+    function renderScramble(){
+      scrambleAnswer = scrambleSequence[scrambleIndex];
+      document.getElementById("jumbleText").textContent = shuffleStr(scrambleAnswer.toUpperCase());
+      document.getElementById("scrambleInput").value = "";
+      document.getElementById("scrambleInput").focus();
+      document.getElementById("scrambleStep").textContent = String(scrambleIndex + 1);
+      document.getElementById("scrambleTotal").textContent = String(scrambleWords.length);
+      document.getElementById("fb-scr-ok").style.display = "none";
+      document.getElementById("fb-scr-bad").style.display = "none";
+    }
+
+    function resetScrambleGame(speak){
+      scrambleSequence = shuffleArray(scrambleWords);
+      scrambleIndex = 0;
+      renderScramble();
+
+      if(speak){
+        speakES("Empieza otra vez");
+      }
+    }
+
+    function checkScramble(){
+      const v = norm(document.getElementById("scrambleInput").value);
+      const ok = document.getElementById("fb-scr-ok");
+      const bad = document.getElementById("fb-scr-bad");
+      ok.style.display = "none";
+      bad.style.display = "none";
+
+      if(v === norm(scrambleAnswer)){
+        scrambleIndex += 1;
+
+        if(scrambleIndex >= scrambleSequence.length){
+          complete("scramble");
+          ok.textContent = "✅ Excelente! Você desembaralhou as 10 palavras.";
+          ok.style.display = "block";
+          speakES("Excelente");
+          resetScrambleGame(false);
+          ok.style.display = "block";
+        }else{
+          ok.textContent = "✅ Certo! Próxima palavra.";
+          ok.style.display = "block";
+          speakES("Correcto");
+          renderScramble();
+          ok.style.display = "block";
+        }
+      }else{
+        bad.style.display = "block";
+        resetScrambleGame(false);
+        bad.style.display = "block";
+        speakES("Empieza otra vez");
+      }
+    }
+
+    document.addEventListener("keydown", (e)=>{
+      const active = document.activeElement;
+      if(active && active.id === "scrambleInput" && e.key === "Enter"){
+        e.preventDefault();
+        checkScramble();
+      }
+    });
+
+    resetScrambleGame(false);
+
+    /* =========================================================
+       ✅ 8) COMPLETAR FRASES
+       - Respostas corretas:
+         1) tengo un -> perro OU gato (aceita ambos)
+         2) caballo corre
+         3) pajaro vuela
+       ========================================================= */
+    function speakFillExamples(){
+      speakES("Yo tengo un perro.");
+      setTimeout(()=> speakES("Yo tengo un gato."), 900);
+      setTimeout(()=> speakES("El caballo corre."), 1800);
+      setTimeout(()=> speakES("El pájaro vuela."), 2700);
+    }
+
+    function checkFill(){
+      const a = document.getElementById("f1").value;
+      const b = document.getElementById("f2").value;
+      const c = document.getElementById("f3").value;
+
+      const ok = document.getElementById("fb-fill-ok");
+      const bad = document.getElementById("fb-fill-bad");
+      ok.style.display = "none";
+      bad.style.display = "none";
+
+      const ok1 = (a === "perro" || a === "gato");
+      const ok2 = (b === "caballo");
+      const ok3 = (c === "pajaro");
+
+      if(ok1 && ok2 && ok3){
+        ok.style.display = "block";
+        complete("fill");
+        speakES("Muy bien");
+      }else{
+        bad.style.display = "block";
+      }
+    }
+
+    /* =========================================================
+       ✅ 9) ATIVIDADE 8 — EMOJI CAINDO
+       - Um emoji por vez
+       - 10 animais em ordem aleatória
+       - Acertou: próxima palavra
+       - Errou ou deixou cair: reinicia toda a sequência
+       - Responsivo para computador, Android e iOS
+       ========================================================= */
+    const fallItems = [
+      { emoji:"🐕", answer:"perro" },
+      { emoji:"🐈", answer:"gato" },
+      { emoji:"🐎", answer:"caballo" },
+      { emoji:"🐦", answer:"pajaro" },
+      { emoji:"🐄", answer:"vaca" },
+      { emoji:"🐑", answer:"oveja" },
+      { emoji:"🐖", answer:"cerdo" },
+      { emoji:"🐇", answer:"conejo" },
+      { emoji:"🦆", answer:"pato" },
+      { emoji:"🐟", answer:"pez" }
+    ];
+
+    let fallSequence = [];
+    let fallIndex = 0;
+    let fallHits = 0;
+    let fallCurrent = null;
+    let fallY = 0;
+    let fallX = 0;
+    let fallSpeed = 1.15;
+    let fallRunning = false;
+    let fallStarted = false;
+    let fallAnimation = null;
+
+    function getFallCanvas(){
+      return document.getElementById("fallCanvas");
+    }
+
+    function resizeFallCanvas(){
+      const canvas = getFallCanvas();
+      if(!canvas) return;
+
+      const box = canvas.parentElement;
+      const ratio = window.devicePixelRatio || 1;
+      const w = Math.max(280, Math.floor(box.clientWidth));
+      const h = Math.max(360, Math.floor(box.clientHeight));
+
+      canvas.width = Math.floor(w * ratio);
+      canvas.height = Math.floor(h * ratio);
+      canvas.style.width = w + "px";
+      canvas.style.height = h + "px";
+
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    }
+
+    function renderFallFrame(){
+      const canvas = getFallCanvas();
+      if(!canvas || !fallCurrent) return;
+
+      const ctx = canvas.getContext("2d");
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const bg = ctx.createLinearGradient(0, 0, 0, h);
+      bg.addColorStop(0, "#1e3a5f");
+      bg.addColorStop(.72, "#0b1220");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.globalAlpha = .18;
+      ctx.fillStyle = "#ffffff";
+      for(let i=0; i<18; i++){
+        const x = (i * 73) % Math.max(w, 1);
+        const y = (i * 47) % Math.max(h, 1);
+        ctx.beginPath();
+        ctx.arc(x, y, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      ctx.font = "76px 'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(fallCurrent.emoji, fallX, fallY);
+
+      ctx.fillStyle = "rgba(255,255,255,.90)";
+      ctx.font = "900 16px Segoe UI, Arial, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText("Digite antes de cair", 16, 28);
+    }
+
+    function renderFallIdle(){
+      resizeFallCanvas();
+      const canvas = getFallCanvas();
+      if(!canvas) return;
+
+      const ctx = canvas.getContext("2d");
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+
+      ctx.clearRect(0, 0, w, h);
+      const bg = ctx.createLinearGradient(0, 0, 0, h);
+      bg.addColorStop(0, "#1e3a5f");
+      bg.addColorStop(.72, "#0b1220");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.fillStyle = "rgba(255,255,255,.92)";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = "900 22px Segoe UI, Arial, sans-serif";
+      ctx.fillText("Aperte INICIAR para começar", w / 2, h / 2 - 18);
+      ctx.font = "70px 'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif";
+      ctx.fillText("🐾", w / 2, h / 2 + 54);
+
+      document.getElementById("fallStep").textContent = "1";
+      document.getElementById("fallTotal").textContent = String(fallItems.length);
+      document.getElementById("fallHits").textContent = "0";
+      document.getElementById("fallInput").value = "";
+    }
+
+    function startFallGame(){
+      fallStarted = true;
+      resetFallGame(false);
+      document.getElementById("fallInput").focus();
+    }
+
+    function fallLoop(){
+      if(!fallRunning) return;
+
+      const canvas = getFallCanvas();
+      if(!canvas || !fallCurrent) return;
+
+      fallY += fallSpeed;
+      renderFallFrame();
+
+      if(fallY > canvas.clientHeight - 36){
+        document.getElementById("fb-fall-bad").style.display = "block";
+        resetFallGame(false);
+        document.getElementById("fb-fall-bad").style.display = "block";
+        speakES("Empieza otra vez");
+        return;
+      }
+
+      fallAnimation = requestAnimationFrame(fallLoop);
+    }
+
+    function renderFallRound(){
+      resizeFallCanvas();
+
+      fallCurrent = fallSequence[fallIndex];
+      const canvas = getFallCanvas();
+      const w = canvas.clientWidth;
+
+      fallY = 46;
+      fallX = Math.max(60, Math.min(w - 60, Math.floor(w * (0.25 + Math.random() * 0.50))));
+      fallSpeed = Math.max(1.05, Math.min(2.15, canvas.clientHeight / 430));
+
+      document.getElementById("fallStep").textContent = String(fallIndex + 1);
+      document.getElementById("fallTotal").textContent = String(fallItems.length);
+      document.getElementById("fallHits").textContent = String(fallHits);
+      document.getElementById("fallInput").value = "";
+      document.getElementById("fallInput").focus();
+      document.getElementById("fb-fall-ok").style.display = "none";
+      document.getElementById("fb-fall-bad").style.display = "none";
+
+      fallRunning = true;
+      if(fallAnimation) cancelAnimationFrame(fallAnimation);
+      renderFallFrame();
+      fallAnimation = requestAnimationFrame(fallLoop);
+    }
+
+    function resetFallGame(speak){
+      fallSequence = shuffleArray(fallItems);
+      fallIndex = 0;
+      fallHits = 0;
+      fallRunning = false;
+      if(fallAnimation) cancelAnimationFrame(fallAnimation);
+
+      if(!fallStarted){
+        renderFallIdle();
+      }else{
+        renderFallRound();
+      }
+
+      if(speak){
+        speakES("Empieza otra vez");
+      }
+    }
+
+    function checkFallAnswer(){
+      if(!fallStarted || !fallRunning || !fallCurrent){
+        document.getElementById("fb-fall-bad").textContent = "⚠️ Aperte Iniciar para começar o jogo.";
+        document.getElementById("fb-fall-bad").style.display = "block";
+        return;
+      }
+
+      const input = document.getElementById("fallInput");
+      const answer = norm(input.value);
+      const correct = norm(fallCurrent ? fallCurrent.answer : "");
+      const ok = document.getElementById("fb-fall-ok");
+      const bad = document.getElementById("fb-fall-bad");
+
+      ok.style.display = "none";
+      bad.style.display = "none";
+      bad.textContent = "❌ Errou ou deixou cair. O jogo voltou para o começo!";
+
+      if(answer === correct){
+        fallRunning = false;
+        if(fallAnimation) cancelAnimationFrame(fallAnimation);
+        fallIndex += 1;
+        fallHits += 1;
+        document.getElementById("fallHits").textContent = String(fallHits);
+
+        if(fallIndex >= fallSequence.length){
+          complete("typer");
+          ok.textContent = "✅ Excelente! Você acertou os 10 emojis.";
+          ok.style.display = "block";
+          speakES("Excelente");
+          setTimeout(()=> resetFallGame(false), 900);
+        }else{
+          ok.textContent = "✅ Certo! Próximo emoji.";
+          ok.style.display = "block";
+          speakES("Correcto");
+          setTimeout(()=> renderFallRound(), 500);
+        }
+      }else{
+        fallRunning = false;
+        if(fallAnimation) cancelAnimationFrame(fallAnimation);
+        bad.style.display = "block";
+        resetFallGame(false);
+        bad.style.display = "block";
+        speakES("Empieza otra vez");
+      }
+    }
+
+    document.addEventListener("keydown", (e)=>{
+      const active = document.activeElement;
+      if(active && active.id === "fallInput" && e.key === "Enter"){
+        e.preventDefault();
+        checkFallAnswer();
+      }
+    });
+
+    window.addEventListener("resize", ()=>{
+      resizeFallCanvas();
+      if(fallStarted){
+        renderFallFrame();
+      }else{
+        renderFallIdle();
+      }
+    });
+
+    renderFallIdle();
+
+    /* =========================================================
+       ✅ 10) CARINHO (modelo original)
+       - Completa ao clicar 1 vez
+       ========================================================= */
+    const careBtn = document.querySelector('#sec9 button');
+    careBtn.addEventListener("click", ()=>{
+      document.getElementById("fb-care-ok").style.display = "block";
+      complete("carinho");
+    });
+
+    /* =========================================================
+       ✅ 11) CERTIFICADO
+       ========================================================= */
+    function gerarCertificado(){
+      const todasAtividadesFeitas = Object.values(done).every(Boolean);
+      if(!todasAtividadesFeitas){
+        alert("Complete todas as atividades antes de liberar o certificado.");
+        return;
+      }
+
+      const nome = document.getElementById("nome").value.trim();
+      const escola = document.getElementById("escola").value.trim();
+      const turma = document.getElementById("turma").value.trim();
+
+      if(!nome || !escola){
+        alert("Por favor, preencha seu nome e escola!");
+        return;
+      }
+
+      document.getElementById("cert-nome").innerText = nome;
+      document.getElementById("cert-escola").innerText = escola;
+      document.getElementById("cert-turma").innerText = turma || "-";
+      document.getElementById("data").innerText = new Date().toLocaleDateString("pt-BR");
+
+      document.getElementById("certificado").style.display = "block";
+      window.scrollTo({ top: document.body.scrollHeight, behavior:"smooth" });
+
+      speakES("¡Excelente! Los animales son nuestros amigos.");
+    }
+
+    /* =========================================================
+       ✅ 12) INICIAR PROGRESSO
+       ========================================================= */
+    updateProgress();
+  </script>
+  <!-- =========================================================
+       ✅ FIM — JAVASCRIPT (LÓGICA)
+       ========================================================= -->
+</body>
+</html>
